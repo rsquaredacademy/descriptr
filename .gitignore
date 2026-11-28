@@ -5,3 +5,5 @@
 inst/doc
 roadmap/
 tests/testthat/Rplots.pdf
+
+.rd-tmp/
