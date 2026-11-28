@@ -38,15 +38,46 @@ How much does a typical customer spend on fresh products, and how far do
 customers vary?
 
 ``` r
-# keep the printed rows on centre, spread and shape
-profile <- capture.output(ds_summary_stats(wholesale_customers, fresh))
-cat(profile[grepl("^ (N|Missing|Mean|Median|Skewness|Kurtosis) ", profile)], sep = "\n")
+ds_summary_stats(wholesale_customers, fresh)
+#> ------------------------------- Variable: fresh -------------------------------
+#> 
+#>                                Univariate Analysis                                 
+#> 
 #>  N                             440.00      Variance                159954927.42 
 #>  Missing                         0.00      Std Deviation               12647.33 
 #>  Mean                        12000.30      Range                      112148.00 
 #>  Median                       8504.00      Interquartile Range         13806.00 
+#>  Mode                            3.00      Uncorrected SS       133583357177.00 
+#>  Trimmed Mean                10522.73      Corrected SS          70220213138.00 
 #>  Skewness                        2.56      Coeff Variation               105.39 
-#>  Kurtosis                       11.54      Std Error Mean                602.94
+#>  Kurtosis                       11.54      Std Error Mean                602.94 
+#> 
+#>                                      Quantiles                                      
+#> 
+#>                  Quantile                                    Value                   
+#> 
+#>                 Max                                        112151.00                 
+#>                 99%                                        56082.61                  
+#>                 95%                                        36818.50                  
+#>                 90%                                        27090.50                  
+#>                 Q3                                         16933.75                  
+#>                 Median                                      8504.00                  
+#>                 Q1                                          3127.75                  
+#>                 10%                                         915.60                   
+#>                 5%                                          401.90                   
+#>                 1%                                           28.46                   
+#>                 Min                                          3.00                    
+#> 
+#>                                    Extreme Values                                   
+#> 
+#>                     Low                                      High                    
+#> 
+#>   Obs                              Value        Obs                              Value  
+#>    96                                3          182                              112151 
+#>   339                                3          126                              76237  
+#>    67                                9          285                              68951  
+#>   219                                18          40                              56159  
+#>    97                                23         259                              56083
 ```
 
 - The mean (average) is 12000.30, above the median (middle customer) of
@@ -89,14 +120,29 @@ than retail customers?
 
 ``` r
 by_channel <- ds_group_summary(wholesale_customers, channel, fresh)
-# keep the count, centre and spread rows
-print(by_channel$stats[c(1, 5, 6, 8, 17), ], row.names = FALSE)
-#>     Statistic/Levels hotel_restaurant_cafe  retail
-#>                  Obs                298.00  142.00
-#>                 Mean              13475.56 8904.32
-#>               Median               9581.50 5993.50
-#>       Std. Deviation              13831.69 8987.71
-#>  Interquartile Range              14204.50 9882.00
+by_channel
+#>                          fresh by channel                           
+#> -------------------------------------------------------------------
+#> |     Statistic/Levels|hotel_restaurant_cafe|               retail|
+#> -------------------------------------------------------------------
+#> |                  Obs|                  298|                  142|
+#> |              Missing|                    0|                    0|
+#> |              Minimum|                    3|                   18|
+#> |              Maximum|               112151|                44466|
+#> |                 Mean|             13475.56|              8904.32|
+#> |               Median|               9581.5|               5993.5|
+#> |                 Mode|                    3|                   18|
+#> |       Std. Deviation|             13831.69|              8987.71|
+#> |             Variance|            191315579|             80779016|
+#> |             Skewness|                 2.51|                 1.59|
+#> |             Kurtosis|                10.59|                 2.81|
+#> |       Uncorrected SS|         110934764005|          22648593172|
+#> |         Corrected SS|          56820727011|          11389841317|
+#> |      Coeff Variation|               102.64|               100.94|
+#> |      Std. Error Mean|               801.25|               754.23|
+#> |                Range|               112148|                44448|
+#> |  Interquartile Range|              14204.5|                 9882|
+#> -------------------------------------------------------------------
 ```
 
 Annual fresh spending is 13475.56 on average for hotel, restaurant and

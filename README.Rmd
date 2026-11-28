@@ -48,9 +48,7 @@ library(descriptr)
 How much does a typical customer spend on fresh products, and how far do customers vary?
 
 ```{r summaryStats}
-# keep the printed rows on centre, spread and shape
-profile <- capture.output(ds_summary_stats(wholesale_customers, fresh))
-cat(profile[grepl("^ (N|Missing|Mean|Median|Skewness|Kurtosis) ", profile)], sep = "\n")
+ds_summary_stats(wholesale_customers, fresh)
 ```
 
 - The mean (average) is 12000.30, above the median (middle customer) of 8504.00, so large buyers lift the average.
@@ -73,8 +71,7 @@ Do hotel, restaurant and cafe customers spend more on fresh products than retail
 
 ```{r groupSummary}
 by_channel <- ds_group_summary(wholesale_customers, channel, fresh)
-# keep the count, centre and spread rows
-print(by_channel$stats[c(1, 5, 6, 8, 17), ], row.names = FALSE)
+by_channel
 ```
 
 Annual fresh spending is 13475.56 on average for hotel, restaurant and cafe customers, against 8904.32 for retail. The standard deviations, 13831.69 and 8987.71, exceed the gap between the means.
