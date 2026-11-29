@@ -16,7 +16,7 @@ Imports:
     rlang,
     scales,
     stats,
-    tidyr,
+    tidyr (>= 1.0.0),
     utils
 Suggests:
     covr,
