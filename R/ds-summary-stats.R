@@ -33,7 +33,7 @@ ds_summary_stats <- function(data, ...) {
     print(ds_summary(data))
   } else {
 
-    check_df(data)
+    data <- as_ds_df(data)
     var <- rlang::quos(...)
 
     if (length(var) < 1) {
@@ -75,7 +75,7 @@ ds_summary.default <- function(data, variable) {
     odata <- data
     sdata <- na.omit(data)
   } else {
-    check_df(data)
+    data <- as_ds_df(data)
     vary     <- rlang::enquo(variable)
     var_name <- deparse(substitute(variable))
     check_numeric(data, !! vary, var_name)

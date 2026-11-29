@@ -50,7 +50,7 @@ ds_cross_table <- function(data, var_1, var_2) UseMethod("ds_cross_table")
 ds_cross_table.default <- function(data, var_1, var_2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   data <- as_categorical(data)
   var1_name <- deparse(substitute(var_1))
   var2_name <- deparse(substitute(var_2))
@@ -183,7 +183,7 @@ plot.ds_cross_table <- function(x, stacked = FALSE, proportional = FALSE,
 ds_twoway_table <- function(data, var_1, var_2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   data <- as_categorical(data)
   var1_name <- deparse(substitute(var_1))
   var2_name <- deparse(substitute(var_2))

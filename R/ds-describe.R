@@ -35,6 +35,7 @@
 #'
 ds_measures_location <- function(data, ..., trim = 0.05, decimals = 2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
+  if (is.data.frame(data)) data <- as_ds_df(data)
 
   if (is.data.frame(data)) {
 
@@ -108,6 +109,7 @@ ds_measures_location <- function(data, ..., trim = 0.05, decimals = 2) {
 #'
 ds_measures_variation <- function(data, ..., decimals = 2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
+  if (is.data.frame(data)) data <- as_ds_df(data)
 
   if (is.data.frame(data)) {
 
@@ -204,6 +206,7 @@ ds_measures_variation <- function(data, ..., decimals = 2) {
 #'
 ds_measures_symmetry <- function(data, ..., decimals = 2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
+  if (is.data.frame(data)) data <- as_ds_df(data)
 
   if (is.data.frame(data)) {
 
@@ -296,6 +299,7 @@ ds_measures_symmetry <- function(data, ..., decimals = 2) {
 #'
 ds_percentiles <- function(data, ..., decimals = 2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
+  if (is.data.frame(data)) data <- as_ds_df(data)
 
   if (is.data.frame(data)) {
 
@@ -394,6 +398,7 @@ ds_percentiles <- function(data, ..., decimals = 2) {
 #'
 ds_extreme_obs <- function(data, col, decimals = 2) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
+  if (is.data.frame(data)) data <- as_ds_df(data)
 
   if (is.data.frame(data)) {
 

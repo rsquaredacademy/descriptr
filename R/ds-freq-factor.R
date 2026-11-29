@@ -1,7 +1,7 @@
 ds_freq_factor <- function(data, variable) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   var_name <- deparse(substitute(variable))
   varyable <- rlang::enquo(variable)
   check_factor(data, !! varyable, var_name)

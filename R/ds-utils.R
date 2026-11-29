@@ -163,6 +163,9 @@ md_helper <- function(x, y) {
 #' @export
 #'
 ds_std_error <- function(x) {
+  if (!is.numeric(x)) {
+    stop("x must be a numeric vector.", call. = FALSE)
+  }
   x <- stats::na.omit(x)
   if (length(x) == 0L) {
     return(NA_real_)
@@ -387,6 +390,23 @@ check_df <- function(data) {
   if (!is.data.frame(data)) {
     stop(paste0(data_name, ' must be a `data.frame` or `tibble`.'), call. = FALSE)
   }
+}
+
+# Validate tabular input and normalize it to a plain data.frame.
+#
+# data.table's `[` changes meaning depending on the calling namespace
+# (cedta()): inside descriptr's namespace `dt[var]` currently falls back to
+# `[.data.frame` only because data.table does not consider descriptr
+# data.table-aware. Converting at the boundary makes `data[var]` and
+# `data[c(...)]` always mean data-frame subsetting, independently of cedta().
+as_ds_df <- function(data, arg = "data") {
+  if (!is.data.frame(data)) {
+    stop(paste0(arg, ' must be a `data.frame` or `tibble`.'), call. = FALSE)
+  }
+  if (inherits(data, "data.table")) {
+    data <- as.data.frame(data)
+  }
+  data
 }
 
 check_numeric <- function(data, var, var_name) {
