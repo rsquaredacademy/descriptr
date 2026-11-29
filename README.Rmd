@@ -8,127 +8,97 @@ output: github_document
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.path = "README-"
+  fig.path = "README-",
+  fig.width = 7,
+  fig.height = 4
 )
 ```
 
-# descriptr 
-
-> Generate descriptive statistics
+# descriptr
 
 <!-- badges: start -->
-[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/descriptr)](https://cran.r-project.org/package=descriptr) 
+[![CRAN status](https://www.r-pkg.org/badges/version/descriptr)](https://CRAN.R-project.org/package=descriptr)
 [![R-CMD-check](https://github.com/rsquaredacademy/descriptr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rsquaredacademy/descriptr/actions/workflows/R-CMD-check.yaml)
-[![Codecov test coverage](https://codecov.io/gh/rsquaredacademy/descriptr/graph/badge.svg)](https://app.codecov.io/gh/rsquaredacademy/descriptr)
+[![Codecov test coverage](https://codecov.io/gh/rsquaredacademy/descriptr/branch/develop/graph/badge.svg)](https://app.codecov.io/gh/rsquaredacademy/descriptr?branch=develop)
 <!-- badges: end -->
 
+descriptr helps analysts summarise a dataset before modelling, with tools for centre, spread, frequency tables and group comparisons.
 
 ## Installation
 
-```{r cran-installation, eval = FALSE}
-# Install release version from CRAN
+```{r installation, eval = FALSE}
+# Release version from CRAN
 install.packages("descriptr")
 
-# Install development version from GitHub
-# install.packages("devtools")
-devtools::install_github("rsquaredacademy/descriptr")
-
-# Install the development version from `rsquaredacademy` universe
-install.packages("descriptr", repos = "https://rsquaredacademy.r-universe.dev")
+# Development version from GitHub
+# install.packages("pak")
+pak::pak("rsquaredacademy/descriptr")
 ```
 
-## Articles
+## Quick example
 
-- [Continuous Data](https://descriptr.rsquaredacademy.com/articles/continuous-data.html)
-- [Categorical Data](https://descriptr.rsquaredacademy.com/articles/categorical-data.html)
-- [Visualization](https://descriptr.rsquaredacademy.com/articles/visualization.html)
-
-## Usage
-
-We will use the `wholesale_customers` data set in the below examples. It
-contains annual spending by 440 wholesale customers on six product categories,
-together with the sales channel and region of each customer. The data come from
-the UCI Machine Learning Repository (Cardoso 2013, CC BY 4.0).
-
-```{r load, eval=TRUE, echo=FALSE}
+```{r setup, echo = FALSE, message = FALSE, warning = FALSE}
 library(descriptr)
 ```
 
-```{r egdata}
-str(wholesale_customers)
-```
+`wholesale_customers` records annual spending by 440 wholesale customers on six product categories. It includes each customer's sales channel and region (UCI, CC BY 4.0; see `?wholesale_customers`).
 
-### Continuous Data
+### Profile a spending column
 
-#### Summary Statistics
+How much does a typical customer spend on fresh products, and how far do customers vary?
 
-Annual spending on fresh products averages 12000.30, with a median of 8504 and
-a standard deviation of 12647.33. The distribution is right-skewed.
-
-```{r descript1}
+```{r summaryStats}
 ds_summary_stats(wholesale_customers, fresh)
 ```
 
-#### Frequency Distribution
+- The mean (average) is 12000.30, above the median (middle customer) of 8504.00, so large buyers lift the average.
+- The standard deviation, the typical distance from the mean, is 12647.33, so spending varies widely.
+- Skewness of 2.56 marks a long tail of high spenders.
 
-With ten intervals, the right skew is clear: 267 of the 440 customers (60.68%)
-spend less than 11217.8 on fresh products, while the top five intervals hold
-just 6 customers (1.36%).
+### Count customers in spending bands
 
-```{r descript4}
-ds_freq_table(wholesale_customers, fresh, 10)
+How many customers fall in each fresh-spending band?
+
+```{r freqTable}
+ds_freq_table(wholesale_customers, fresh, 5)
 ```
 
-### Categorical Data
+Most customers (376 of 440, 85.45%) spend less than 22432.6, and only one spends 89721.4 or more.
 
-#### One Way Table
+### Compare channels
 
-Most customers are in the hotel/restaurant/cafe channel: 298 (67.73%) against
-142 (32.27%) in retail.
+Do hotel, restaurant and cafe customers spend more on fresh products than retail customers?
 
-```{r descript3}
-ds_freq_table(wholesale_customers, channel)
+```{r groupSummary}
+by_channel <- ds_group_summary(wholesale_customers, channel, fresh)
+by_channel
 ```
 
-#### Two Way Table
+Annual fresh spending is 13475.56 on average for hotel, restaurant and cafe customers, against 8904.32 for retail. The standard deviations, 13831.69 and 8987.71, exceed the gap between the means.
 
-Customers in both channels are concentrated in the other region: 70.81% of
-hotel/restaurant/cafe customers and 73.94% of retail customers.
-
-```{r descript2}
-ds_cross_table(wholesale_customers, channel, region)
+```{r groupPlot, fig.alt = "Box plot of annual fresh spending by channel. Both boxes overlap, and each has a long upper tail of high spenders."}
+plot(by_channel)
 ```
 
-### Group Summary
+The boxes overlap, so channel alone does not separate customers, and both channels have a long upper tail.
 
-Grouping by channel shows that hotel/restaurant/cafe customers spend more on
-fresh products on average (13475.56) than retail customers (8904.32).
+## Learn more
 
-```{r descript5}
-ds_group_summary(wholesale_customers, channel, fresh)
-```
+- [Documentation site](https://descriptr.rsquaredacademy.com)
+- Vignettes:
+  - [Continuous Data](https://descriptr.rsquaredacademy.com/articles/continuous-data.html)
+  - [Categorical Data](https://descriptr.rsquaredacademy.com/articles/categorical-data.html)
+  - [Visualization](https://descriptr.rsquaredacademy.com/articles/visualization.html)
+- [NEWS](https://descriptr.rsquaredacademy.com/news/index.html)
 
-#### Multiple Variable Statistics
+## Getting help and contributing
 
-```{r descriptr6}
-ds_tidy_stats(wholesale_customers, fresh, milk, grocery)
-```
+**Help:** open an [issue](https://github.com/rsquaredacademy/descriptr/issues) with a minimal reproducible example, built with [reprex](https://reprex.tidyverse.org/).
 
-## Features
+**Contributing:** read the [contributing guide](https://github.com/rsquaredacademy/descriptr/blob/develop/.github/CONTRIBUTING.md).
 
-- Summary statistics
-- Two way tables
-- One way table
-- Group wise summary
-- Multiple variable statistics
-- Multiple one way tables
-- Multiple two way tables
+**Code of Conduct:** Please note that the descriptr project is released with a [Contributor Code of Conduct](https://descriptr.rsquaredacademy.com/CONDUCT.html). By contributing to this project, you agree to abide by its terms.
 
-## Getting Help
-
-If you encounter a bug, please file a minimal reproducible example using 
-[reprex](https://reprex.tidyverse.org/index.html) on github. For questions and 
-clarifications, use [StackOverflow](https://stackoverflow.com/).
-
+**Citation:** run `citation("descriptr")`. The [authors page](https://descriptr.rsquaredacademy.com/authors.html) lists the package authors.
 
 <div data-rsa-signup data-site="descriptr.rsquaredacademy.com" data-privacy-url="https://www.rsquaredacademy.com/privacy-policy.html"></div>

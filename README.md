@@ -3,66 +3,39 @@
 
 # descriptr
 
-> Generate descriptive statistics
-
 <!-- badges: start -->
 
-[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/descriptr)](https://cran.r-project.org/package=descriptr)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/descriptr)](https://CRAN.R-project.org/package=descriptr)
 [![R-CMD-check](https://github.com/rsquaredacademy/descriptr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rsquaredacademy/descriptr/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
-coverage](https://codecov.io/gh/rsquaredacademy/descriptr/graph/badge.svg)](https://app.codecov.io/gh/rsquaredacademy/descriptr)
+coverage](https://codecov.io/gh/rsquaredacademy/descriptr/branch/develop/graph/badge.svg)](https://app.codecov.io/gh/rsquaredacademy/descriptr?branch=develop)
 <!-- badges: end -->
+
+descriptr helps analysts summarise a dataset before modelling, with
+tools for centre, spread, frequency tables and group comparisons.
 
 ## Installation
 
 ``` r
-# Install release version from CRAN
+# Release version from CRAN
 install.packages("descriptr")
 
-# Install development version from GitHub
-# install.packages("devtools")
-devtools::install_github("rsquaredacademy/descriptr")
-
-# Install the development version from `rsquaredacademy` universe
-install.packages("descriptr", repos = "https://rsquaredacademy.r-universe.dev")
+# Development version from GitHub
+# install.packages("pak")
+pak::pak("rsquaredacademy/descriptr")
 ```
 
-## Articles
+## Quick example
 
-- [Continuous
-  Data](https://descriptr.rsquaredacademy.com/articles/continuous-data.html)
-- [Categorical
-  Data](https://descriptr.rsquaredacademy.com/articles/categorical-data.html)
-- [Visualization](https://descriptr.rsquaredacademy.com/articles/visualization.html)
+`wholesale_customers` records annual spending by 440 wholesale customers
+on six product categories. It includes each customer’s sales channel and
+region (UCI, CC BY 4.0; see `?wholesale_customers`).
 
-## Usage
+### Profile a spending column
 
-We will use the `wholesale_customers` data set in the below examples. It
-contains annual spending by 440 wholesale customers on six product
-categories, together with the sales channel and region of each customer.
-The data come from the UCI Machine Learning Repository (Cardoso 2013, CC
-BY 4.0).
-
-``` r
-str(wholesale_customers)
-#> 'data.frame':    440 obs. of  8 variables:
-#>  $ channel         : Factor w/ 2 levels "hotel_restaurant_cafe",..: 2 2 2 1 2 2 2 2 1 2 ...
-#>  $ region          : Factor w/ 3 levels "lisbon","porto",..: 3 3 3 3 3 3 3 3 3 3 ...
-#>  $ fresh           : int  12669 7057 6353 13265 22615 9413 12126 7579 5963 6006 ...
-#>  $ milk            : int  9656 9810 8808 1196 5410 8259 3199 4956 3648 11093 ...
-#>  $ grocery         : int  7561 9568 7684 4221 7198 5126 6975 9426 6192 18881 ...
-#>  $ frozen          : int  214 1762 2405 6404 3915 666 480 1669 425 1159 ...
-#>  $ detergents_paper: int  2674 3293 3516 507 1777 1795 3140 3321 1716 7425 ...
-#>  $ delicassen      : int  1338 1776 7844 1788 5185 1451 545 2566 750 2098 ...
-```
-
-### Continuous Data
-
-#### Summary Statistics
-
-Annual spending on fresh products averages 12000.30, with a median of
-8504 and a standard deviation of 12647.33. The distribution is
-right-skewed.
+How much does a typical customer spend on fresh products, and how far do
+customers vary?
 
 ``` r
 ds_summary_stats(wholesale_customers, fresh)
@@ -107,108 +80,47 @@ ds_summary_stats(wholesale_customers, fresh)
 #>    97                                23         259                              56083
 ```
 
-#### Frequency Distribution
+- The mean (average) is 12000.30, above the median (middle customer) of
+  8504.00, so large buyers lift the average.
+- The standard deviation, the typical distance from the mean, is
+  12647.33, so spending varies widely.
+- Skewness of 2.56 marks a long tail of high spenders.
 
-With ten intervals, the right skew is clear: 267 of the 440 customers
-(60.68%) spend less than 11217.8 on fresh products, while the top five
-intervals hold just 6 customers (1.36%).
+### Count customers in spending bands
+
+How many customers fall in each fresh-spending band?
 
 ``` r
-ds_freq_table(wholesale_customers, fresh, 10)
-#>                                  Variable: fresh                                  
-#> |-------------------------------------------------------------------------------|
-#> |        Bins         | Frequency | Cum Frequency |   Percent    | Cum Percent  |
-#> |-------------------------------------------------------------------------------|
-#> |    3     - 11217.8  |    267    |      267      |    60.68     |    60.68     |
-#> |-------------------------------------------------------------------------------|
-#> | 11217.8  - 22432.6  |    109    |      376      |    24.77     |    85.45     |
-#> |-------------------------------------------------------------------------------|
-#> | 22432.6  - 33647.4  |    38     |      414      |     8.64     |    94.09     |
-#> |-------------------------------------------------------------------------------|
-#> | 33647.4  - 44862.2  |    16     |      430      |     3.64     |    97.73     |
-#> |-------------------------------------------------------------------------------|
-#> | 44862.2  -  56077   |     4     |      434      |     0.91     |    98.64     |
-#> |-------------------------------------------------------------------------------|
-#> |  56077   - 67291.8  |     3     |      437      |     0.68     |    99.32     |
-#> |-------------------------------------------------------------------------------|
-#> | 67291.8  - 78506.6  |     2     |      439      |     0.45     |    99.77     |
-#> |-------------------------------------------------------------------------------|
-#> | 78506.6  - 89721.4  |     0     |      439      |      0       |    99.77     |
-#> |-------------------------------------------------------------------------------|
-#> | 89721.4  - 100936.2 |     0     |      439      |      0       |    99.77     |
-#> |-------------------------------------------------------------------------------|
-#> | 100936.2 -  112151  |     1     |      440      |     0.23     |     100      |
-#> |-------------------------------------------------------------------------------|
-#> |        Total        |    440    |       -       |    100.00    |      -       |
-#> |-------------------------------------------------------------------------------|
+ds_freq_table(wholesale_customers, fresh, 5)
+#>                                 Variable: fresh                                 
+#> |-----------------------------------------------------------------------------|
+#> |       Bins        | Frequency | Cum Frequency |   Percent    | Cum Percent  |
+#> |-----------------------------------------------------------------------------|
+#> |    3    - 22432.6 |    376    |      376      |    85.45     |    85.45     |
+#> |-----------------------------------------------------------------------------|
+#> | 22432.6 - 44862.2 |    54     |      430      |    12.27     |    97.73     |
+#> |-----------------------------------------------------------------------------|
+#> | 44862.2 - 67291.8 |     7     |      437      |     1.59     |    99.32     |
+#> |-----------------------------------------------------------------------------|
+#> | 67291.8 - 89721.4 |     2     |      439      |     0.45     |    99.77     |
+#> |-----------------------------------------------------------------------------|
+#> | 89721.4 - 112151  |     1     |      440      |     0.23     |     100      |
+#> |-----------------------------------------------------------------------------|
+#> |       Total       |    440    |       -       |    100.00    |      -       |
+#> |-----------------------------------------------------------------------------|
 ```
 
-### Categorical Data
+Most customers (376 of 440, 85.45%) spend less than 22432.6, and only
+one spends 89721.4 or more.
 
-#### One Way Table
+### Compare channels
 
-Most customers are in the hotel/restaurant/cafe channel: 298 (67.73%)
-against 142 (32.27%) in retail.
-
-``` r
-ds_freq_table(wholesale_customers, channel)
-#>                                   Variable: channel                                   
-#> -------------------------------------------------------------------------------------
-#>        Levels            Frequency    Cum Frequency       Percent        Cum Percent  
-#> -------------------------------------------------------------------------------------
-#> hotel_restaurant_cafe       298            298             67.73            67.73    
-#> -------------------------------------------------------------------------------------
-#>        retail               142            440             32.27             100     
-#> -------------------------------------------------------------------------------------
-#>         Total               440             -             100.00              -      
-#> -------------------------------------------------------------------------------------
-```
-
-#### Two Way Table
-
-Customers in both channels are concentrated in the other region: 70.81%
-of hotel/restaurant/cafe customers and 73.94% of retail customers.
+Do hotel, restaurant and cafe customers spend more on fresh products
+than retail customers?
 
 ``` r
-ds_cross_table(wholesale_customers, channel, region)
-#>     Cell Contents
-#>  |---------------|
-#>  |     Frequency |
-#>  |       Percent |
-#>  |       Row Pct |
-#>  |       Col Pct |
-#>  |---------------|
-#> 
-#>  Total Observations:  440 
-#> 
-#> ----------------------------------------------------------------------------
-#> |              |                          region                           |
-#> ----------------------------------------------------------------------------
-#> |      channel |       lisbon |        porto |        other |    Row Total |
-#> ----------------------------------------------------------------------------
-#> |hotel_restaurant_cafe |           59 |           28 |          211 |          298 |
-#> |              |        13.41 |         6.36 |        47.95 |              |
-#> |              |        19.80 |         9.40 |        70.81 |        67.73 |
-#> |              |        76.62 |        59.57 |        66.77 |              |
-#> ----------------------------------------------------------------------------
-#> |       retail |           18 |           19 |          105 |          142 |
-#> |              |         4.09 |         4.32 |        23.86 |              |
-#> |              |        12.68 |        13.38 |        73.94 |        32.27 |
-#> |              |        23.38 |        40.43 |        33.23 |              |
-#> ----------------------------------------------------------------------------
-#> | Column Total |           77 |           47 |          316 |          440 |
-#> |              |        17.50 |        10.68 |        71.82 |              |
-#> ----------------------------------------------------------------------------
-```
-
-### Group Summary
-
-Grouping by channel shows that hotel/restaurant/cafe customers spend
-more on fresh products on average (13475.56) than retail customers
-(8904.32).
-
-``` r
-ds_group_summary(wholesale_customers, channel, fresh)
+by_channel <- ds_group_summary(wholesale_customers, channel, fresh)
+by_channel
 #>                          fresh by channel                           
 #> -------------------------------------------------------------------
 #> |     Statistic/Levels|hotel_restaurant_cafe|               retail|
@@ -233,36 +145,48 @@ ds_group_summary(wholesale_customers, channel, fresh)
 #> -------------------------------------------------------------------
 ```
 
-#### Multiple Variable Statistics
+Annual fresh spending is 13475.56 on average for hotel, restaurant and
+cafe customers, against 8904.32 for retail. The standard deviations,
+13831.69 and 8987.71, exceed the gap between the means.
 
 ``` r
-ds_tidy_stats(wholesale_customers, fresh, milk, grocery)
-#> # A tibble: 3 × 16
-#>   vars      min    max   mean t_mean median  mode  range   variance  stdev  skew
-#>   <chr>   <int>  <int>  <dbl>  <dbl>  <dbl> <dbl>  <int>      <dbl>  <dbl> <dbl>
-#> 1 fresh       3 112151 12000. 10523.  8504      3 112148 159954927. 12647.  2.56
-#> 2 grocery     3  92780  7951.  6715.  4756.   683  92777  90310104.  9503.  3.59
-#> 3 milk       55  73498  5796.  4728.  3627    577  73443  54469967.  7380.  4.05
-#> # ℹ 5 more variables: kurtosis <dbl>, coeff_var <dbl>, q1 <dbl>, q3 <dbl>,
-#> #   iqrange <dbl>
+plot(by_channel)
 ```
 
-## Features
+<img src="README-groupPlot-1.png" alt="Box plot of annual fresh spending by channel. Both boxes overlap, and each has a long upper tail of high spenders."  />
 
-- Summary statistics
-- Two way tables
-- One way table
-- Group wise summary
-- Multiple variable statistics
-- Multiple one way tables
-- Multiple two way tables
+The boxes overlap, so channel alone does not separate customers, and
+both channels have a long upper tail.
 
-## Getting Help
+## Learn more
 
-If you encounter a bug, please file a minimal reproducible example using
-[reprex](https://reprex.tidyverse.org/index.html) on github. For
-questions and clarifications, use
-[StackOverflow](https://stackoverflow.com/).
+- [Documentation site](https://descriptr.rsquaredacademy.com)
+- Vignettes:
+  - [Continuous
+    Data](https://descriptr.rsquaredacademy.com/articles/continuous-data.html)
+  - [Categorical
+    Data](https://descriptr.rsquaredacademy.com/articles/categorical-data.html)
+  - [Visualization](https://descriptr.rsquaredacademy.com/articles/visualization.html)
+- [NEWS](https://descriptr.rsquaredacademy.com/news/index.html)
+
+## Getting help and contributing
+
+**Help:** open an
+[issue](https://github.com/rsquaredacademy/descriptr/issues) with a
+minimal reproducible example, built with
+[reprex](https://reprex.tidyverse.org/).
+
+**Contributing:** read the [contributing
+guide](https://github.com/rsquaredacademy/descriptr/blob/develop/.github/CONTRIBUTING.md).
+
+**Code of Conduct:** Please note that the descriptr project is released
+with a [Contributor Code of
+Conduct](https://descriptr.rsquaredacademy.com/CONDUCT.html). By
+contributing to this project, you agree to abide by its terms.
+
+**Citation:** run `citation("descriptr")`. The [authors
+page](https://descriptr.rsquaredacademy.com/authors.html) lists the
+package authors.
 
 <div data-rsa-signup="" data-site="descriptr.rsquaredacademy.com"
 data-privacy-url="https://www.rsquaredacademy.com/privacy-policy.html">

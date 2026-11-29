@@ -11,6 +11,7 @@
   `wholesale_customers`, UCI, CC BY 4.0).
 - Faster examples and tests for CRAN checks (heavy plot tests are skipped on
   CRAN; they still run in CI).
+- The README has a new quick example on `wholesale_customers`, with real output.
 
 # descriptr 0.6.1
 
