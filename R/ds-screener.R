@@ -50,7 +50,7 @@ ds_screener <- function(data) UseMethod("ds_screener")
 ds_screener.default <- function(data) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
 
   rows     <- nrow(data)
   cols     <- ncol(data)

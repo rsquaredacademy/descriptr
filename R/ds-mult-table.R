@@ -42,7 +42,7 @@
 ds_auto_freq_table <- function(data, ...) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   data <- as_categorical(data)
   var <- rlang::quos(...)
   is_factor <- sapply(data, is.factor)
@@ -80,7 +80,7 @@ ds_auto_freq_table <- function(data, ...) {
 ds_auto_cross_table <- function(data, ...) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   data <- as_categorical(data)
   var <- rlang::quos(...)
   is_factor <- sapply(data, is.factor)

@@ -3,6 +3,8 @@
 - `ds_measures_variation()`, `ds_measures_symmetry()`, `ds_percentiles()` and
   `ds_tidy_stats()` no longer drop or misgroup columns named `var`, `vars`, or
   `values`.
+- `ds_freq_table()` and `ds_std_error()` now stop with a clear message on
+  unsupported input types, and data.table input is handled explicitly (#166).
 - Function examples now use the business dataset `wholesale_customers` (UCI,
   CC BY 4.0); `mtcarz` and `hsb` remain available.
 - Vignettes and README now use business data (new dataset

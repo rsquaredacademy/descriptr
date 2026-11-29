@@ -22,7 +22,7 @@
 ds_tidy_stats <- function(data, ...) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
 
   vars <- rlang::quos(...)
 

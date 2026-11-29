@@ -2,7 +2,7 @@ ds_freq_numeric <- function(data, variable, bins = 5,
                             closed = c("left", "right", "both")) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   closed <- match.arg(closed)
   var_name <- deparse(substitute(variable))
   varyable <- rlang::enquo(variable)

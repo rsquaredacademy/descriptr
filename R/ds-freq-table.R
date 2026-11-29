@@ -51,6 +51,7 @@ ds_freq_table.default <- function(data, col, bins = 5,
                                   closed = c("left", "right", "both")) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
+  data <- as_ds_df(data)
 	data <- as_categorical(data)
 	varyable <- rlang::enquo(col)
 	data %<>%

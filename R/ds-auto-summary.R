@@ -17,7 +17,7 @@
 ds_auto_summary_stats <- function(data, ...) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   var <- rlang::quos(...)
   is_num <- sapply(data, is.numeric)
 
@@ -74,7 +74,7 @@ ds_auto_summary_stats <- function(data, ...) {
 ds_auto_group_summary <- function(data, ...) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
   data <- as_categorical(data)
   var <- rlang::quos(...)
 

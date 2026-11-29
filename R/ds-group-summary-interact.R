@@ -29,7 +29,7 @@
 ds_group_summary_interact <- function(data, col, ...) {
   if (is_grouped(data)) data <- dplyr::ungroup(data)
 
-  check_df(data)
+  data <- as_ds_df(data)
 
   cvar_name <- deparse(substitute(col))
   c_var <- rlang::enquo(col)
