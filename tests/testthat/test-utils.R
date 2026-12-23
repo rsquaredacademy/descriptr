@@ -151,3 +151,9 @@ test_that("output from trimmed_mean is as expected", {
   expect_equal(unname(round(quant3(mt$mpg, TRUE), 2)), 21.82)
 
 })
+
+test_that("unused helper return_pos is removed", {
+  expect_false(
+    exists("return_pos", envir = asNamespace("descriptr"), inherits = FALSE)
+  )
+})
