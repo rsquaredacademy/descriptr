@@ -220,16 +220,6 @@ format_gap <- function(w) {
   x <- rep("", w)
 }
 
-return_pos <- function(data, number) {
-  out <- c()
-  for (i in seq_len(length(data))) {
-    if (data[i] == number) {
-      out <- c(out, i)
-    }
-  }
-  return(out)
-}
-
 row_pct <- function(mat, tot) {
   rows <- dim(mat)[1]
   l <- length(tot)

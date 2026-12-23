@@ -1,3 +1,10 @@
+# descriptr (development version)
+
+## Other Changes
+
+- Remove unused internal helper `return_pos()`
+  ([#150](https://github.com/rsquaredacademy/descriptr/issues/150)).
+
 # descriptr 0.6.1
 
 This is a patch release that fixes crashes and incorrect results in group
